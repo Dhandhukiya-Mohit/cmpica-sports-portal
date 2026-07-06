@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMPICA Sports Day | CHARUSAT University</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Space Grotesk & Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            gold: '#FFD700',
+                            neonPink: '#FF2E93',
+                            neonCyan: '#05FFC5',
+                            darkBg: '#090A0F',
+                            cardBg: 'rgba(17, 18, 25, 0.75)'
+                        }
+                    },
+                    boxShadow: {
+                        'neon-cyan': '0 0 15px rgba(5, 255, 197, 0.4)',
+                        'neon-pink': '0 0 15px rgba(255, 46, 147, 0.4)',
+                        'glow': '0 0 30px rgba(99, 102, 241, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #05060a;
+            color: #f3f4f6;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090a0f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e2230;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b4260;
+        }
+
+        /* iPhone sweep gloss light animation */
+        .glow-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .glow-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -50%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to right,
+                transparent,
+                rgba(255, 255, 255, 0.08),
+                transparent
+            );
+            transform: skewX(-25deg);
+            transition: 0.75s;
+        }
+        .glow-card:hover::before {
+            left: 125%;
+        }
+
+        /* Interactive active dot style */
+        .slider-dot.active {
+            width: 24px;
+            background-color: #05FFC5;
+            box-shadow: 0 0 10px rgba(5, 255, 197, 0.8);
+        }
+
+        /* Custom soft glassmorphism style */
+        .glass-panel {
+            background: rgba(13, 15, 24, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .border-glowing-pink {
+            border: 1.5px solid rgba(255, 46, 147, 0.3);
+            transition: all 0.3s ease;
+        }
+        .border-glowing-pink:focus-within {
+            border-color: rgba(255, 46, 147, 1);
+            box-shadow: 0 0 15px rgba(255, 46, 147, 0.4);
+        }
+
+        .border-glowing-cyan {
+            border: 1.5px solid rgba(5, 255, 197, 0.3);
+            transition: all 0.3s ease;
+        }
+        .border-glowing-cyan:focus-within {
+            border-color: rgba(5, 255, 197, 1);
+            box-shadow: 0 0 15px rgba(5, 255, 197, 0.4);
+        }
+    </style>
+</head>
+<body class="min-h-screen relative flex flex-col justify-between">
+
+    <!-- Glowing Background Orbs -->
+    <div class="absolute top-10 left-10 w-72 h-72 bg-indigo-900/30 rounded-full blur-[100px] pointer-events-none -z-10 animate-pulse"></div>
+    <div class="absolute top-[40%] right-[-5%] w-96 h-96 bg-pink-900/20 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+    <div class="absolute bottom-10 left-[20%] w-80 h-80 bg-cyan-900/25 rounded-full blur-[110px] pointer-events-none -z-10 animate-pulse"></div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-50 glass-panel border-b border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-neonPink to-brand-neonCyan p-[2px] shadow-neon-pink">
+                    <div class="w-full h-full bg-brand-darkBg rounded-[10px] flex items-center justify-center">
+                        <span class="font-display font-bold text-brand-neonCyan text-lg">C</span>
+                    </div>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold font-display tracking-wider bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">CMPICA</h1>
+                    <p class="text-[10px] text-gray-400 tracking-widest font-sans uppercase">CHARUSAT Sports 2026</p>
+                </div>
+            </div>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#hero" class="text-gray-300 hover:text-brand-neonCyan transition-all duration-300 tracking-wide uppercase text-xs">Home</a>
+                <a href="#games" class="text-gray-300 hover:text-brand-neonCyan transition-all duration-300 tracking-wide uppercase text-xs">Games Slider</a>
+                <a href="#registration" class="text-gray-300 hover:text-brand-neonCyan transition-all duration-300 tracking-wide uppercase text-xs">Register</a>
+                <a href="#contact" class="text-gray-300 hover:text-brand-neonCyan transition-all duration-300 tracking-wide uppercase text-xs">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a href="#registration" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider bg-gradient-to-r from-brand-neonPink to-indigo-600 text-white shadow-neon-pink hover:scale-105 active:scale-95 transition-all duration-300">
+                    Register Now
+                </a>
+                
+                <!-- Mobile Navigation Toggle -->
+                <button id="mobileMenuBtn" class="md:hidden flex flex-col justify-between w-6 h-5 text-gray-300 focus:outline-none" aria-label="Toggle Menu">
+                    <span class="w-full h-0.5 bg-current transition-all duration-300 origin-left" id="bar1"></span>
+                    <span class="w-full h-0.5 bg-current transition-all duration-300" id="bar2"></span>
+                    <span class="w-full h-0.5 bg-current transition-all duration-300 origin-left" id="bar3"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobileMenu" class="hidden md:hidden glass-panel border-b border-white/5 px-4 py-6 space-y-4 animate-fade-in">
+            <a href="#hero" onclick="toggleMenu()" class="block text-gray-300 hover:text-brand-neonCyan py-2 text-sm uppercase tracking-wider font-semibold">Home</a>
+            <a href="#games" onclick="toggleMenu()" class="block text-gray-300 hover:text-brand-neonCyan py-2 text-sm uppercase tracking-wider font-semibold">Games Slider</a>
+            <a href="#registration" onclick="toggleMenu()" class="block text-gray-300 hover:text-brand-neonCyan py-2 text-sm uppercase tracking-wider font-semibold">Register</a>
+            <a href="#contact" onclick="toggleMenu()" class="block text-gray-300 hover:text-brand-neonCyan py-2 text-sm uppercase tracking-wider font-semibold">Contact</a>
+            <a href="#registration" onclick="toggleMenu()" class="block w-full text-center py-3 rounded-lg text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-brand-neonPink to-indigo-600 text-white">
+                Register Now
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative pt-10 pb-20 md:py-28 overflow-hidden px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Left Info column -->
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel border-brand-neonCyan/30 text-xs text-brand-neonCyan tracking-wider uppercase font-semibold animate-pulse">
+                    <span class="w-2 h-2 bg-brand-neonCyan rounded-full"></span>
+                    Annual Sports Fest 2026
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-extrabold tracking-tight leading-none">
+                    Unleash The <br>
+                    <span class="bg-gradient-to-r from-brand-neonPink via-purple-500 to-brand-neonCyan bg-clip-text text-transparent">
+                        Champion Inside
+                    </span>
+                </h1>
+
+                <p class="text-gray-400 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+                    Welcome to the prestigious Sports Day at <strong class="text-white">CMPICA, CHARUSAT University</strong>. Experience high-octane battles, true sportsmanship, and electric visual display. Compete with the best and write history!
+                </p>
+
+                <!-- Stats Highlight -->
+                <div class="grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 pt-4">
+                    <div class="p-3 bg-white/5 border border-white/5 rounded-xl text-center">
+                        <span class="block text-2xl font-bold font-display text-brand-neonCyan">08+</span>
+                        <span class="text-[10px] text-gray-400 uppercase tracking-widest">Major Games</span>
+                    </div>
+                    <div class="p-3 bg-white/5 border border-white/5 rounded-xl text-center">
+                        <span class="block text-2xl font-bold font-display text-brand-neonPink">500+</span>
+                        <span class="text-[10px] text-gray-400 uppercase tracking-widest">Athletes</span>
+                    </div>
+                    <div class="p-3 bg-white/5 border border-white/5 rounded-xl text-center">
+                        <span class="block text-2xl font-bold font-display text-white">🏆</span>
+                        <span class="text-[10px] text-gray-400 uppercase tracking-widest">Championships</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+                    <a href="#games" class="px-8 py-3.5 rounded-xl text-sm font-semibold uppercase tracking-widest bg-white text-brand-darkBg hover:bg-brand-neonCyan hover:text-black hover:shadow-neon-cyan transition-all duration-300">
+                        Explore Games
+                    </a>
+                    <a href="#registration" class="px-8 py-3.5 rounded-xl text-sm font-semibold uppercase tracking-widest border border-white/20 hover:border-brand-neonPink/50 hover:bg-brand-neonPink/5 hover:text-brand-neonPink transition-all duration-300">
+                        Join Event
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Visual column (iPhone Glowing Hero Card) -->
+            <div class="lg:col-span-5 flex justify-center relative">
+                <!-- Outer Glowing light effect -->
+                <div class="absolute inset-0 bg-gradient-to-tr from-brand-neonPink/20 to-brand-neonCyan/20 rounded-3xl blur-2xl transform scale-95 pointer-events-none"></div>
+                
+                <!-- Main Device Glass Panel -->
+                <div class="w-full max-w-[350px] aspect-[9/18] rounded-[48px] bg-[#0d0e14] border-[6px] border-[#1f2231] p-4 flex flex-col justify-between shadow-2xl relative overflow-hidden">
+                    <!-- Dynamic Island Mock -->
+                    <div class="absolute top-2 left-1/2 -translate-x-1/2 w-28 h-6 bg-black rounded-full z-20 flex items-center justify-center">
+                        <div class="w-2.5 h-2.5 bg-[#090A0F] border border-gray-900 rounded-full mr-2"></div>
+                        <span class="text-[8px] text-brand-neonCyan tracking-widest uppercase">Live Portal</span>
+                    </div>
+
+                    <!-- Inner Mock Screen Content -->
+                    <div class="h-full flex flex-col justify-between pt-8 pb-4">
+                        <div class="text-center pt-2">
+                            <span class="text-[10px] text-gray-500 uppercase font-bold tracking-widest">Active Tournament</span>
+                            <div class="text-sm font-bold mt-1 text-white">CMPICA ARENA 2026</div>
+                        </div>
+
+                        <!-- Mini Status Card -->
+                        <div class="glass-panel border-brand-neonPink/30 p-4 rounded-2xl relative overflow-hidden glow-card">
+                            <div class="flex justify-between items-center text-[10px] text-brand-neonPink font-bold tracking-widest uppercase mb-1">
+                                <span>Featured Sport</span>
+                                <span class="animate-pulse">● Live</span>
+                            </div>
+                            <div class="text-base font-bold font-display text-white">Rink Cricket Championship</div>
+                            <p class="text-[11px] text-gray-400 mt-1">High-speed box cricket with intense 5-over battles.</p>
+                            <div class="mt-3 flex justify-between items-center text-[11px] text-gray-300">
+                                <span>Format: 6v6 Knockout</span>
+                                <span class="text-brand-neonCyan font-bold">Register Now</span>
+                            </div>
+                        </div>
+
+                        <!-- Match stats -->
+                        <div class="space-y-2">
+                            <div class="text-[9px] text-center text-gray-500 uppercase tracking-wider">Tournament countdown</div>
+                            <div class="flex justify-center gap-2">
+                                <div class="w-12 py-2 rounded-lg bg-white/5 border border-white/5 text-center">
+                                    <span class="block text-sm font-bold text-brand-neonCyan font-display">12</span>
+                                    <span class="text-[8px] text-gray-400">Days</span>
+                                </div>
+                                <div class="w-12 py-2 rounded-lg bg-white/5 border border-white/5 text-center">
+                                    <span class="block text-sm font-bold text-brand-neonCyan font-display">08</span>
+                                    <span class="text-[8px] text-gray-400">Hrs</span>
+                                </div>
+                                <div class="w-12 py-2 rounded-lg bg-white/5 border border-white/5 text-center">
+                                    <span class="block text-sm font-bold text-brand-neonCyan font-display">45</span>
+                                    <span class="text-[8px] text-gray-400">Min</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="#registration" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-brand-neonPink to-purple-600 text-center text-xs font-bold uppercase tracking-wider text-white hover:opacity-90 active:scale-95 transition-all">
+                            Fast Registration
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- INTERACTIVE SLIDER PANEL SECTION -->
+    <section id="games" class="py-20 bg-[#08090E]/60 border-y border-white/5 px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center space-y-3 mb-12">
+                <span class="text-brand-neonPink text-xs font-bold tracking-widest uppercase">The Arena</span>
+                <h2 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight">Browse All Sports Events</h2>
+                <p class="text-gray-400 text-sm max-w-xl mx-auto">
+                    Swipe or navigate through our premium list of scheduled events. Tap to select a sport and jump straight to the registration form.
+                </p>
+            </div>
+
+            <!-- MAIN SLIDER INTERFACE -->
+            <div class="relative max-w-4xl mx-auto px-4">
+                
+                <!-- Slide Wrapper -->
+                <div class="overflow-hidden rounded-3xl relative min-h-[460px] md:min-h-[400px]">
+                    
+                    <!-- Slider Container (Controlled by JS) -->
+                    <div id="sliderContainer" class="flex transition-transform duration-500 ease-out h-full">
+                        
+                        <!-- Slide 1: Box Cricket -->
+                        <div class="w-full shrink-0 flex-none px-2">
+                            <div class="glass-panel p-6 sm:p-8 rounded-3xl h-full flex flex-col md:flex-row gap-6 items-center justify-between border-brand-neonCyan/20 glow-card relative">
+                                <div class="md:w-1/2 space-y-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="px-2.5 py-1 rounded-md bg-brand-neonCyan/10 text-brand-neonCyan text-[10px] font-bold tracking-widest uppercase">Outdoor</span>
+                                        <span class="text-xs text-gray-400"><i class="fa-solid fa-users text-brand-neonCyan mr-1"></i> Team Game</span>
+                                    </div>
+                                    <h3 class="text-2xl sm:text-3xl font-display font-bold text-white">Box Cricket Championship</h3>
+                                    <p class="text-sm text-gray-400 leading-relaxed">
+                                        The absolute favorite. Tight matches played inside an enclosed cage netting where visual reflexes, clever strokes, and swift running are highly rewarded. Max 6 players per team.
+                                    </p>
+                                    <div class="grid grid-cols-2 gap-4 py-2 border-y border-white/5 text-xs text-gray-300">
+                                        <div><strong class="text-white">Players:</strong> 6 + 1 Sub</div>
+                                        <div><strong class="text-white">Prize Pool:</strong> Trophy & Medals</div>
+                                    </div>
+                                    <button onclick="selectSportForRegister('Box Cricket')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-neonCyan text-black font-bold text-xs uppercase tracking-widest hover:shadow-neon-cyan active:scale-95 transition-all">
+                                        Register Team <i class="fa-solid fa-chevron-right text-xs"></i>
+                                    </button>
+                                </div>
+                                <div class="md:w-1/2 w-full flex justify-center items-center">
+                                    <div class="w-full max-w-[320px] aspect-video bg-gradient-to-br from-indigo-950 to-brand-darkBg border border-white/10 rounded-2xl flex flex-col items-center justify-center p-6 text-center space-y-4 shadow-xl">
+                                        <div class="w-16 h-16 rounded-full bg-brand-neonCyan/10 flex items-center justify-center text-brand-neonCyan text-3xl">
+                                            <i class="fa-solid fa-baseball-bat-ball"></i>
+                                        </div>
+                                        <div class="font-display font-bold text-lg">Box Cricket (T10 Format)</div>
+                                        <span class="text-[11px] text-brand-neonCyan font-bold uppercase tracking-widest">Entry Limit: 16 Teams</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2: Volleyball -->
+                        <div class="w-full shrink-0 flex-none px-2">
+                            <div class="glass-panel p-6 sm:p-8 rounded-3xl h-full flex flex-col md:flex-row gap-6 items-center justify-between border-brand-neonPink/20 glow-card relative">
+                                <div class="md:w-1/2 space-y-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="px-2.5 py-1 rounded-md bg-brand-neonPink/10 text-brand-neonPink text-[10px] font-bold tracking-widest uppercase">Outdoor</span>
+                                        <span class="text-xs text-gray-400"><i class="fa-solid fa-users text-brand-neonPink mr-1"></i> Team Game</span>
+                                    </div>
+                                    <h3 class="text-2xl sm:text-3xl font-display font-bold text-white">Volleyball Showdown</h3>
+                                    <p class="text-sm text-gray-400 leading-relaxed">
+                                        Serve, set, and smash your way to victory. An energetic court battle requiring synchronized teamwork, stellar leaps, and accurate strategies. Perfect for departmental rivalry.
+                                    </p>
+                                    <div class="grid grid-cols-2 gap-4 py-2 border-y border-white/5 text-xs text-gray-300">
+                                        <div><strong class="text-white">Players:</strong> 6v6 Format</div>
+                                        <div><strong class="text-white">Prize Pool:</strong> Gold Certificate</div>
+                                    </div>
+                                    <button onclick="selectSportForRegister('Volleyball')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-neonPink text-white font-bold text-xs uppercase tracking-widest hover:shadow-neon-pink active:scale-95 transition-all">
+                                        Register Team <i class="fa-solid fa-chevron-right text-xs"></i>
+                                    </button>
+                                </div>
+                                <div class="md:w-1/2 w-full flex justify-center items-center">
+                                    <div class="w-full max-w-[320px] aspect-video bg-gradient-to-br from-purple-950 to-brand-darkBg border border-white/10 rounded-2xl flex flex-col items-center justify-center p-6 text-center space-y-4 shadow-xl">
+                                        <div class="w-16 h-16 rounded-full bg-brand-neonPink/10 flex items-center justify-center text-brand-neonPink text-3xl">
+                                            <i class="fa-solid fa-volleyball"></i>
+                                        </div>
+                                        <div class="font-display font-bold text-lg">Volleyball Smash Clash</div>
+                                        <span class="text-[11px] text-brand-neonPink font-bold uppercase tracking-widest">Knockout Brackets</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3: Table Tennis -->
+                        <div class="w-full shrink-0 flex-none px-2">
+                            <div class="glass-panel p-6 sm:p-8 rounded-3xl h-full flex flex-col md:flex-row gap-6 items-center justify-between border-brand-neonCyan/20 glow-card relative">
+                                <div class="md:w-1/2 space-y-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="px-2.5 py-1 rounded-md bg-brand-neonCyan/10 text-brand-neonCyan text-[10px] font-bold tracking-widest uppercase">Indoor</span>
+                                        <span class="text-xs text-gray-400"><i class="fa-solid fa-user text-brand-neonCyan mr-1"></i> Individual</span>
+                                    </div>
+                                    <h3 class="text-2xl sm:text-3xl font-display font-bold text-white">Table Tennis (Singles/Doubles)</h3>
+                                    <p class="text-sm text-gray-400 leading-relaxed">
+                                        Fast-paced, lightning-fast reflexes! Test your spin, control, and agility in the indoor table tennis singles or doubles tournament. Highly interactive.
+                                    </p>
+                                    <div class="grid grid-cols-2 gap-4 py-2 border-y border-white/5 text-xs text-gray-300">
+                                        <div><strong class="text-white">Format:</strong> Best of 3 sets</div>
+                                        <div><strong class="text-white">Prize Pool:</strong> Medals & Trophy</div>
+                                    </div>
+                                    <button onclick="selectSportForRegister('Table Tennis')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-neonCyan text-black font-bold text-xs uppercase tracking-widest hover:shadow-neon-cyan active:scale-95 transition-all">
+                                        Register Now <i class="fa-solid fa-chevron-right text-xs"></i>
+                                    </button>
+                                </div>
+                                <div class="md:w-1/2 w-full flex justify-center items-center">
+                                    <div class="w-full max-w-[320px] aspect-video bg-gradient-to-br from-slate-900 to-brand-darkBg border border-white/10 rounded-2xl flex flex-col items-center justify-center p-6 text-center space-y-4 shadow-xl">
+                                        <div class="w-16 h-16 rounded-full bg-brand-neonCyan/10 flex items-center justify-center text-brand-neonCyan text-3xl">
+                                            <i class="fa-solid fa-table-tennis-paddle-ball"></i>
+                                        </div>
+                                        <div class="font-display font-bold text-lg">Table Tennis Indoor</div>
+                                        <span class="text-[11px] text-brand-neonCyan font-bold uppercase tracking-widest">Best of 3 Sets</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 4: Chess -->
+                        <div class="w-full shrink-0 flex-none px-2">
+                            <div class="glass-panel p-6 sm:p-8 rounded-3xl h-full flex flex-col md:flex-row gap-6 items-center justify-between border-brand-neonPink/20 glow-card relative">
+                                <div class="md:w-1/2 space-y-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="px-2.5 py-1 rounded-md bg-brand-neonPink/10 text-brand-neonPink text-[10px] font-bold tracking-widest uppercase">Indoor</span>
+                                        <span class="text-xs text-gray-400"><i class="fa-solid fa-brain text-brand-neonPink mr-1"></i> Mind Sport</span>
+                                    </div>
+                                    <h3 class="text-2xl sm:text-3xl font-display font-bold text-white">Grand Chess Arena</h3>
+                                    <p class="text-sm text-gray-400 leading-relaxed">
+                                        For the masterminds of CMPICA. A rapid chess tournament demanding razor-sharp planning, structural intuition, and nerves of steel under tight time controls.
+                                    </p>
+                                    <div class="grid grid-cols-2 gap-4 py-2 border-y border-white/5 text-xs text-gray-300">
+                                        <div><strong class="text-white">Time Control:</strong> 10 min Blitz</div>
+                                        <div><strong class="text-white">Format:</strong> Swiss League / KO</div>
+                                    </div>
+                                    <button onclick="selectSportForRegister('Chess')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-neonPink text-white font-bold text-xs uppercase tracking-widest hover:shadow-neon-pink active:scale-95 transition-all">
+                                        Register Now <i class="fa-solid fa-chevron-right text-xs"></i>
+                                    </button>
+                                </div>
+                                <div class="md:w-1/2 w-full flex justify-center items-center">
+                                    <div class="w-full max-w-[320px] aspect-video bg-gradient-to-br from-indigo-950 to-brand-darkBg border border-white/10 rounded-2xl flex flex-col items-center justify-center p-6 text-center space-y-4 shadow-xl">
+                                        <div class="w-16 h-16 rounded-full bg-brand-neonPink/10 flex items-center justify-center text-brand-neonPink text-3xl">
+                                            <i class="fa-solid fa-chess"></i>
+                                        </div>
+                                        <div class="font-display font-bold text-lg">Chess Masters Blitz</div>
+                                        <span class="text-[11px] text-brand-neonPink font-bold uppercase tracking-widest">Rapid 10m Format</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide 5: Athletics -->
+                        <div class="w-full shrink-0 flex-none px-2">
+                            <div class="glass-panel p-6 sm:p-8 rounded-3xl h-full flex flex-col md:flex-row gap-6 items-center justify-between border-brand-neonCyan/20 glow-card relative">
+                                <div class="md:w-1/2 space-y-4">
+                                    <div class="flex items-center gap-2">
+                                        <span class="px-2.5 py-1 rounded-md bg-brand-neonCyan/10 text-brand-neonCyan text-[10px] font-bold tracking-widest uppercase">Track</span>
+                                        <span class="text-xs text-gray-400"><i class="fa-solid fa-person-running text-brand-neonCyan mr-1"></i> Individual/Team</span>
+                                    </div>
+                                    <h3 class="text-2xl sm:text-3xl font-display font-bold text-white">Track Athletics (100m / Relay)</h3>
+                                    <p class="text-sm text-gray-400 leading-relaxed">
+                                        Who is the fastest student at CMPICA? Register for the high-intensity 100m sprint or form a 4-person squad for the thrilling 4x100m relay on the main track.
+                                    </p>
+                                    <div class="grid grid-cols-2 gap-4 py-2 border-y border-white/5 text-xs text-gray-300">
+                                        <div><strong class="text-white">Categories:</strong> 100m, 4x100m</div>
+                                        <div><strong class="text-white">Prize Pool:</strong> Medals & Gold Cup</div>
+                                    </div>
+                                    <button onclick="selectSportForRegister('Athletics')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-neonCyan text-black font-bold text-xs uppercase tracking-widest hover:shadow-neon-cyan active:scale-95 transition-all">
+                                        Register Now <i class="fa-solid fa-chevron-right text-xs"></i>
+                                    </button>
+                                </div>
+                                <div class="md:w-1/2 w-full flex justify-center items-center">
+                                    <div class="w-full max-w-[320px] aspect-video bg-gradient-to-br from-rose-950 to-brand-darkBg border border-white/10 rounded-2xl flex flex-col items-center justify-center p-6 text-center space-y-4 shadow-xl">
+                                        <div class="w-16 h-16 rounded-full bg-brand-neonCyan/10 flex items-center justify-center text-brand-neonCyan text-3xl">
+                                            <i class="fa-solid fa-person-running"></i>
+                                        </div>
+                                        <div class="font-display font-bold text-lg">Athletics Track Sprint</div>
+                                        <span class="text-[11px] text-brand-neonCyan font-bold uppercase tracking-widest">100m Track Run</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons (Perfect for mobile touches as well) -->
+                <button onclick="prevSlide()" class="absolute left-[-15px] sm:left-[-30px] top-1/2 -translate-y-1/2 w-10 sm:w-12 h-10 sm:h-12 rounded-full glass-panel flex items-center justify-center hover:bg-brand-neonCyan hover:text-black border-white/15 transition-all duration-300 z-10">
+                    <i class="fa-solid fa-chevron-left text-sm"></i>
+                </button>
+                <button onclick="nextSlide()" class="absolute right-[-15px] sm:right-[-30px] top-1/2 -translate-y-1/2 w-10 sm:w-12 h-10 sm:h-12 rounded-full glass-panel flex items-center justify-center hover:bg-brand-neonCyan hover:text-black border-white/15 transition-all duration-300 z-10">
+                    <i class="fa-solid fa-chevron-right text-sm"></i>
+                </button>
+
+                <!-- Navigation Indicator Dots -->
+                <div class="flex justify-center gap-2 mt-6">
+                    <button onclick="goToSlide(0)" class="slider-dot w-2 h-2 rounded-full bg-gray-600 transition-all duration-300 active" aria-label="Slide 1"></button>
+                    <button onclick="goToSlide(1)" class="slider-dot w-2 h-2 rounded-full bg-gray-600 transition-all duration-300" aria-label="Slide 2"></button>
+                    <button onclick="goToSlide(2)" class="slider-dot w-2 h-2 rounded-full bg-gray-600 transition-all duration-300" aria-label="Slide 3"></button>
+                    <button onclick="goToSlide(3)" class="slider-dot w-2 h-2 rounded-full bg-gray-600 transition-all duration-300" aria-label="Slide 4"></button>
+                    <button onclick="goToSlide(4)" class="slider-dot w-2 h-2 rounded-full bg-gray-600 transition-all duration-300" aria-label="Slide 5"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REGISTRATION FORM SECTION -->
+    <section id="registration" class="py-20 px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            
+            <!-- Left Info Panel & Dynamic Leaderboard / Registrations Counter -->
+            <div class="lg:col-span-5 space-y-6">
+                <span class="text-brand-neonCyan text-xs font-bold tracking-widest uppercase">Secure Your Spot</span>
+                <h2 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight">Student Sports Registration</h2>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Select your preferred sport, fill in your details, and register in seconds. Make sure to input your correct CMPICA Student ID (e.g., 24MCA001).
+                </p>
+
+                <!-- Real-time Live Counters -->
+                <div class="glass-panel p-6 rounded-2xl space-y-4 border-brand-neonCyan/10">
+                    <h3 class="text-xs uppercase font-bold tracking-widest text-brand-neonCyan flex items-center justify-between">
+                        <span>Live Registration Stats</span>
+                        <span class="w-2.5 h-2.5 bg-brand-neonCyan rounded-full animate-ping"></span>
+                    </h3>
+                    <div class="space-y-3 text-xs text-gray-300">
+                        <div class="flex justify-between items-center py-2 border-b border-white/5">
+                            <span>Box Cricket Registrations</span>
+                            <span class="font-bold text-white"><span id="cricketCount">24</span> / 32 Slots</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-white/5">
+                            <span>Volleyball Teams</span>
+                            <span class="font-bold text-white"><span id="volleyballCount">11</span> / 16 Slots</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-white/5">
+                            <span>Chess Players</span>
+                            <span class="font-bold text-white"><span id="chessCount">42</span> / 64 Slots</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2">
+                            <span>Table Tennis Entries</span>
+                            <span class="font-bold text-white"><span id="ttCount">28</span> / 32 Slots</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Registrations List -->
+                <div class="glass-panel p-6 rounded-2xl border-brand-neonPink/10">
+                    <h3 class="text-xs uppercase font-bold tracking-widest text-brand-neonPink mb-4"><i class="fa-solid fa-list-ul mr-2"></i>Recent Sign-ups</h3>
+                    <div id="recentRegistrations" class="space-y-3 max-h-48 overflow-y-auto pr-2 text-xs">
+                        <!-- Dynamic list populated by JS -->
+                        <div class="text-gray-500 text-center py-4">No recent sign-ups found. Be the first to register!</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Interactive Form Panel -->
+            <div class="lg:col-span-7">
+                <form id="registrationForm" onsubmit="handleRegistrationSubmit(event)" class="glass-panel p-6 sm:p-8 rounded-3xl space-y-6 border-white/10 glow-card">
+                    
+                    <!-- Form Title -->
+                    <div class="border-b border-white/5 pb-4">
+                        <h3 class="text-lg font-bold font-display text-white">Participation Entry Form</h3>
+                        <p class="text-xs text-gray-400 mt-1">Please provide standard college credentials for verification.</p>
+                    </div>
+
+                    <!-- Personal Information fields -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="space-y-1.5">
+                            <label for="regName" class="block text-xs uppercase font-bold tracking-wider text-gray-400">Full Name</label>
+                            <div class="border-glowing-cyan rounded-xl bg-black/40 px-4 py-3 flex items-center gap-3">
+                                <i class="fa-solid fa-user text-gray-500 text-sm"></i>
+                                <input type="text" id="regName" required placeholder="John Doe" class="bg-transparent focus:outline-none w-full text-sm text-white placeholder-gray-600">
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label for="regId" class="block text-xs uppercase font-bold tracking-wider text-gray-400">Student ID (CHARUSAT)</label>
+                            <div class="border-glowing-cyan rounded-xl bg-black/40 px-4 py-3 flex items-center gap-3">
+                                <i class="fa-solid fa-id-card text-gray-500 text-sm"></i>
+                                <input type="text" id="regId" required placeholder="24MCA001" class="bg-transparent focus:outline-none w-full text-sm text-white placeholder-gray-600 uppercase">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="space-y-1.5">
+                            <label for="regEmail" class="block text-xs uppercase font-bold tracking-wider text-gray-400">University Email</label>
+                            <div class="border-glowing-cyan rounded-xl bg-black/40 px-4 py-3 flex items-center gap-3">
+                                <i class="fa-solid fa-envelope text-gray-500 text-sm"></i>
+                                <input type="email" id="regEmail" required placeholder="24mca001@charusat.edu.in" class="bg-transparent focus:outline-none w-full text-sm text-white placeholder-gray-600">
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label for="regPhone" class="block text-xs uppercase font-bold tracking-wider text-gray-400">WhatsApp / Contact No.</label>
+                            <div class="border-glowing-cyan rounded-xl bg-black/40 px-4 py-3 flex items-center gap-3">
+                                <i class="fa-solid fa-phone text-gray-500 text-sm"></i>
+                                <input type="tel" id="regPhone" required placeholder="+91 98765 43210" class="bg-transparent focus:outline-none w-full text-sm text-white placeholder-gray-600">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Department & Year Row -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="space-y-1.5">
+                            <label for="regDept" class="block text-xs uppercase font-bold tracking-wider text-gray-400">Department / Program</label>
+                            <div class="border-glowing-cyan rounded-xl bg-black/40 px-4 py-3 flex items-center gap-3">
+                                <i class="fa-solid fa-graduation-cap text-gray-500 text-sm"></i>
+                                <select id="regDept" required class="bg-transparent focus:outline-none w-full text-sm text-white focus:bg-brand-darkBg border-none">
+                                    <option value="" disabled selected class="text-gray-600">Select Department</option>
+                                    <option value="MCA">MCA (Master of Computer Applications)</option>
+                                    <option value="MSc IT">M.Sc. (Information Technology)</option>
+                                    <option value="BCA">BCA (Bachelor of Computer Applications)</option>
+                                    <option value="BSc IT">B.Sc. (Information Technology)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Sport Selection Dropdown with interactive icons -->
+                        <div class="space-y-1.5">
+                            <label for="regSport" class="block text-xs uppercase font-bold tracking-wider text-gray-400">Select Game</label>
+                            <div class="border-glowing-cyan rounded-xl bg-black/40 px-4 py-3 flex items-center gap-3">
+                                <i class="fa-solid fa-trophy text-gray-500 text-sm"></i>
+                                <select id="regSport" required class="bg-transparent focus:outline-none w-full text-sm text-white focus:bg-brand-darkBg border-none">
+                                    <option value="" disabled selected class="text-gray-600">Choose your game</option>
+                                    <option value="Box Cricket">Box Cricket Championship</option>
+                                    <option value="Volleyball">Volleyball Showdown</option>
+                                    <option value="Table Tennis">Table Tennis (Singles)</option>
+                                    <option value="Chess">Grand Chess Arena</option>
+                                    <option value="Athletics">Track Athletics (100m/Relay)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Consent / T&C Checklist -->
+                    <div class="flex items-start gap-3 pt-2">
+                        <input type="checkbox" id="regConsent" required class="mt-1 accent-brand-neonCyan bg-black border-white/25 rounded">
+                        <label for="regConsent" class="text-xs text-gray-400 leading-relaxed">
+                            I agree that I am fit to participate in the physical sports selected and will adhere to the safety regulations and code of conduct set by the CMPICA organizing committee.
+                        </label>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-xl font-display font-bold uppercase tracking-widest text-sm bg-gradient-to-r from-brand-neonCyan via-indigo-600 to-brand-neonPink text-white hover:shadow-neon-cyan hover:scale-[1.01] active:scale-95 transition-all duration-300">
+                        Submit Registration
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT US SECTION -->
+    <section id="contact" class="py-20 bg-[#08090E]/60 border-t border-white/5 px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
+            
+            <!-- Contact Details -->
+            <div class="space-y-6">
+                <span class="text-brand-neonPink text-xs font-bold tracking-widest uppercase">Support Center</span>
+                <h2 class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight">Need Assistance?</h2>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Have doubts regarding specific sport rules, team sizes, schedule clashes, or equipment rentals? Contact the CMPICA organizing committee directly, or drop a quick query right here.
+                </p>
+
+                <!-- Specific Contacts Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                    <div class="glass-panel p-5 rounded-2xl border-white/5 space-y-3">
+                        <div class="w-10 h-10 rounded-xl bg-brand-neonCyan/10 flex items-center justify-center text-brand-neonCyan">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-sm text-white">Event Coordinator</div>
+                            <div class="text-xs text-gray-400">Prof. Parth Patel</div>
+                            <div class="text-xs text-brand-neonCyan font-semibold mt-1">parthpatel.mca@charusat.ac.in</div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-5 rounded-2xl border-white/5 space-y-3">
+                        <div class="w-10 h-10 rounded-xl bg-brand-neonPink/10 flex items-center justify-center text-brand-neonPink">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-sm text-white">Student Representative</div>
+                            <div class="text-xs text-gray-400">Amit Sharma (President)</div>
+                            <div class="text-xs text-brand-neonPink font-semibold mt-1">+91 91234 56789</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Location Quick Look -->
+                <div class="p-5 glass-panel rounded-2xl border-white/5 flex gap-4 items-center">
+                    <div class="w-12 h-12 shrink-0 rounded-2xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 text-xl">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm font-bold text-white">CMPICA Department</div>
+                        <div class="text-xs text-gray-400">CHARUSAT Campus, Nadiad-Petlad Road, Changa, Gujarat 388421</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Inquiry Box -->
+            <div class="glass-panel p-6 sm:p-8 rounded-3xl border-brand-neonPink/10 relative overflow-hidden">
+                <h3 class="text-lg font-bold font-display text-white mb-2">Send a Quick Message</h3>
+                <p class="text-xs text-gray-400 mb-6">Drop us a line and the media team will get back to you on WhatsApp or Email instantly.</p>
+
+                <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                    <div class="space-y-1.5">
+                        <label for="contactName" class="block text-xs uppercase font-bold tracking-wider text-gray-400">Your Name</label>
+                        <div class="border-glowing-pink rounded-xl bg-black/40 px-4 py-3 flex items-center gap-3">
+                            <i class="fa-solid fa-user text-gray-500 text-sm"></i>
+                            <input type="text" id="contactName" required placeholder="Jane Doe" class="bg-transparent focus:outline-none w-full text-sm text-white placeholder-gray-600">
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label for="contactEmail" class="block text-xs uppercase font-bold tracking-wider text-gray-400">Email Address</label>
+                        <div class="border-glowing-pink rounded-xl bg-black/40 px-4 py-3 flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-gray-500 text-sm"></i>
+                            <input type="email" id="contactEmail" required placeholder="jane@example.com" class="bg-transparent focus:outline-none w-full text-sm text-white placeholder-gray-600">
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label for="contactMsg" class="block text-xs uppercase font-bold tracking-wider text-gray-400">Message / Inquiry</label>
+                        <div class="border-glowing-pink rounded-xl bg-black/40 p-4">
+                            <textarea id="contactMsg" required rows="4" placeholder="How can we help you today?" class="bg-transparent focus:outline-none w-full text-sm text-white placeholder-gray-600 resize-none"></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl font-display font-bold uppercase tracking-widest text-xs bg-gradient-to-r from-brand-neonPink to-purple-600 text-white hover:shadow-neon-pink hover:scale-[1.01] active:scale-95 transition-all">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-darkBg border-t border-white/5 py-10 px-4 sm:px-6 lg:px-8 text-center text-xs text-gray-500">
+        <div class="max-w-7xl mx-auto space-y-4">
+            <div class="flex justify-center gap-3">
+                <div class="w-8 h-8 rounded-lg glass-panel flex items-center justify-center text-brand-neonCyan hover:scale-110 transition-all cursor-pointer"><i class="fa-brands fa-instagram"></i></div>
+                <div class="w-8 h-8 rounded-lg glass-panel flex items-center justify-center text-brand-neonCyan hover:scale-110 transition-all cursor-pointer"><i class="fa-brands fa-youtube"></i></div>
+                <div class="w-8 h-8 rounded-lg glass-panel flex items-center justify-center text-brand-neonCyan hover:scale-110 transition-all cursor-pointer"><i class="fa-brands fa-facebook"></i></div>
+            </div>
+            <p>© 2026 CMPICA, CHARUSAT University. All Rights Reserved. Designed with intense gaming lights.</p>
+            <p class="text-[10px] text-gray-600">Form submissions are validated live & cached dynamically inside browser sandbox.</p>
+        </div>
+    </footer>
+
+    <!-- MODERN SUCCESS MODAL (Replaces intrusive alerts) -->
+    <div id="successModal" class="fixed inset-0 z-[100] hidden items-center justify-center px-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-panel p-8 rounded-3xl max-w-sm w-full text-center space-y-6 border-brand-neonCyan shadow-neon-cyan animate-scale-in">
+            <div class="w-16 h-16 rounded-full bg-brand-neonCyan/10 flex items-center justify-center text-brand-neonCyan text-3xl mx-auto">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div class="space-y-2">
+                <h3 class="text-xl font-display font-bold text-white" id="modalTitle">Registration Successful!</h3>
+                <p class="text-xs text-gray-400" id="modalText">You have successfully locked your sport choice. See you at the arena!</p>
+            </div>
+            <button onclick="closeModal()" class="w-full py-3.5 rounded-xl font-display font-bold uppercase tracking-widest text-xs bg-brand-neonCyan text-black hover:opacity-90 transition-all">
+                Great, Let's Play!
+            </button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT: SLIDER LOGIC & REGISTRATION HANDLING -->
+    <script>
+        // --- MOBILE MENU FUNCTIONALITY ---
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const bar1 = document.getElementById('bar1');
+        const bar2 = document.getElementById('bar2');
+        const bar3 = document.getElementById('bar3');
+
+        function toggleMenu() {
+            const isOpen = !mobileMenu.classList.contains('hidden');
+            if (isOpen) {
+                mobileMenu.classList.add('hidden');
+                bar1.classList.remove('rotate-45', 'translate-y-[6px]');
+                bar2.classList.remove('opacity-0');
+                bar3.classList.remove('-rotate-45', 'translate-y-[-8px]');
+            } else {
+                mobileMenu.classList.remove('hidden');
+                bar1.classList.add('rotate-45', 'translate-y-[6px]');
+                bar2.classList.add('opacity-0');
+                bar3.classList.add('-rotate-45', 'translate-y-[-8px]');
+            }
+        }
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+
+
+        // --- DYNAMIC SLIDER LOGIC ---
+        let currentSlideIndex = 0;
+        const sliderContainer = document.getElementById('sliderContainer');
+        const dots = document.querySelectorAll('.slider-dot');
+        const totalSlides = dots.length;
+
+        function updateSliderPosition() {
+            sliderContainer.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+            
+            // Update active dots
+            dots.forEach((dot, index) => {
+                if (index === currentSlideIndex) {
+                    dot.classList.add('active', 'bg-brand-neonCyan');
+                    dot.classList.remove('bg-gray-600');
+                } else {
+                    dot.classList.remove('active', 'bg-brand-neonCyan');
+                    dot.classList.add('bg-gray-600');
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentSlideIndex = (currentSlideIndex + 1) % totalSlides;
+            updateSliderPosition();
+        }
+
+        function prevSlide() {
+            currentSlideIndex = (currentSlideIndex - 1 + totalSlides) % totalSlides;
+            updateSliderPosition();
+        }
+
+        function goToSlide(index) {
+            currentSlideIndex = index;
+            updateSliderPosition();
+        }
+
+        // Swipe Gestures for Mobile devices (Fluid Touch interactions)
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        sliderContainer.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, {passive: true});
+
+        sliderContainer.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipeGesture();
+        }, {passive: true});
+
+        function handleSwipeGesture() {
+            if (touchStartX - touchEndX > 50) {
+                nextSlide(); // Swiped left
+            }
+            if (touchEndX - touchStartX > 50) {
+                prevSlide(); // Swiped right
+            }
+        }
+
+
+        // --- SPORT SELECTION LINK FROM SLIDER ---
+        function selectSportForRegister(sportName) {
+            const selectDropdown = document.getElementById('regSport');
+            selectDropdown.value = sportName;
+            
+            // Scroll smoothly to registration
+            document.getElementById('registration').scrollIntoView({ behavior: 'smooth' });
+            
+            // Focus on Name field
+            document.getElementById('regName').focus();
+        }
+
+
+        // --- STORAGE & MOCK DATA MANAGEMENT ---
+        const MOCK_REGISTRATIONS_KEY = 'cmpica_sports_day_registrations';
+        
+        // Initial Mock Base list if empty
+        const defaultRegistrations = [
+            { name: "Rahul Patel", id: "24MCA051", sport: "Box Cricket", time: "Just now" },
+            { name: "Sneha Vyas", id: "23BCA112", sport: "Chess", time: "5 mins ago" },
+            { name: "Dhruv Amin", id: "24MSC022", sport: "Table Tennis", time: "12 mins ago" },
+            { name: "Priya Shah", id: "25MCA008", sport: "Volleyball", time: "25 mins ago" }
+        ];
+
+        function getRegistrations() {
+            const data = localStorage.getItem(MOCK_REGISTRATIONS_KEY);
+            if (!data) {
+                localStorage.setItem(MOCK_REGISTRATIONS_KEY, JSON.stringify(defaultRegistrations));
+                return defaultRegistrations;
+            }
+            return JSON.parse(data);
+        }
+
+        function addRegistration(newReg) {
+            const currentList = getRegistrations();
+            currentList.unshift(newReg); // add to top
+            localStorage.setItem(MOCK_REGISTRATIONS_KEY, JSON.stringify(currentList));
+            renderRecentSignups();
+            updateCounterStats();
+        }
+
+        // --- RENDER DYNAMIC RECENT SIGN-UPS LIST ---
+        function renderRecentSignups() {
+            const container = document.getElementById('recentRegistrations');
+            const registrations = getRegistrations();
+
+            if (registrations.length === 0) {
+                container.innerHTML = `<div class="text-gray-500 text-center py-4">No recent sign-ups found.</div>`;
+                return;
+            }
+
+            container.innerHTML = registrations.slice(0, 5).map(reg => `
+                <div class="p-3 rounded-xl bg-white/5 border border-white/5 flex justify-between items-center hover:bg-white/10 transition-all duration-300">
+                    <div>
+                        <div class="font-bold text-white flex items-center gap-1.5">
+                            <span>${reg.name}</span>
+                            <span class="text-[9px] font-mono text-gray-500">${reg.id}</span>
+                        </div>
+                        <div class="text-[10px] text-gray-400 mt-0.5">Sport: <span class="text-brand-neonCyan font-semibold">${reg.sport}</span></div>
+                    </div>
+                    <span class="text-[9px] text-gray-500">${reg.time || "Just now"}</span>
+                </div>
+            `).join('');
+        }
+
+        // --- DYNAMIC COUNTERS ANIMATION/UPDATE ---
+        function updateCounterStats() {
+            const list = getRegistrations();
+            
+            // Filter dynamic counts
+            const cricket = 24 + list.filter(r => r.sport === 'Box Cricket').length;
+            const vball = 11 + list.filter(r => r.sport === 'Volleyball').length;
+            const chess = 42 + list.filter(r => r.sport === 'Chess').length;
+            const tt = 28 + list.filter(r => r.sport === 'Table Tennis').length;
+
+            document.getElementById('cricketCount').innerText = cricket;
+            document.getElementById('volleyballCount').innerText = vball;
+            document.getElementById('chessCount').innerText = chess;
+            document.getElementById('ttCount').innerText = tt;
+        }
+
+
+        // --- FORM SUBMISSIONS HANDLERS (No intrusive alert boxes) ---
+        function handleRegistrationSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('regName').value;
+            const studentId = document.getElementById('regId').value.toUpperCase();
+            const email = document.getElementById('regEmail').value;
+            const phone = document.getElementById('regPhone').value;
+            const dept = document.getElementById('regDept').value;
+            const sport = document.getElementById('regSport').value;
+
+            // Simple validation
+            if (!name || !studentId || !email || !sport) return;
+
+            // Create new record
+            const newReg = {
+                name: name,
+                id: studentId,
+                sport: sport,
+                time: "Just now"
+            };
+
+            // Save & update display
+            addRegistration(newReg);
+
+            // Configure success modal info
+            document.getElementById('modalTitle').innerText = "Registration Confirmed! 🎉";
+            document.getElementById('modalText').innerHTML = `Hey <strong>${name}</strong>, you have successfully registered for the <strong>${sport}</strong> Event at CMPICA Sports Day. Verification details sent to <em>${email}</em>.`;
+            
+            // Show custom modal
+            showModal();
+
+            // Reset Form fields
+            document.getElementById('registrationForm').reset();
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const msg = document.getElementById('contactMsg').value;
+
+            if(!name || !email || !msg) return;
+
+            // Configure success modal info
+            document.getElementById('modalTitle').innerText = "Message Received! 💬";
+            document.getElementById('modalText').innerHTML = `Thank you, <strong>${name}</strong>. We have received your inquiry. The sports team will reach out to you at <em>${email}</em> soon!`;
+            
+            // Show custom modal
+            showModal();
+
+            // Reset Contact Form
+            document.getElementById('contactForm').reset();
+        }
+
+
+        // --- MODAL UTILITIES ---
+        function showModal() {
+            const modal = document.getElementById('successModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('successModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+
+        // --- INITIAL SETUP ON PAGE LOAD ---
+        window.onload = function() {
+            renderRecentSignups();
+            updateCounterStats();
+            updateSliderPosition();
+        };
+    </script>
+</body>
+</html>
